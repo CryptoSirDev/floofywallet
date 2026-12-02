@@ -1,0 +1,5 @@
+FloofyWallet 1.0.0 - Experimental release
+
+This non-custodial wallet has not received an independent security audit. Use disposable test wallets and small test amounts only. The executable and installer are unsigned. The explorer and gateway are trust and availability dependencies.
+
+Back up your encrypted vault and WIF securely before installing, updating or uninstalling. Keep vault files outside the application installation directory. The installer does not create, import or delete wallets, or remove the local submission journal. Do not delete the journal to bypass transaction reservations.
