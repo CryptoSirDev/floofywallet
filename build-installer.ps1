@@ -20,11 +20,11 @@ if (!$Compiler) {
 }
 if (!$Compiler -or !(Test-Path $Compiler)) { throw 'Install Inno Setup or supply -Compiler with the full ISCC.exe path.' }
 $out = Join-Path $PSScriptRoot 'release'
-$zip = Join-Path $out 'FloofyWallet-1.0.0-Windows.zip'
+$zip = Join-Path $out 'FloofyWallet-1.0.1-Windows.zip'
 if (!(Test-Path $zip)) { throw 'Run package-windows.ps1 first.' }
 & $Compiler (Join-Path $PSScriptRoot 'FloofyWallet.iss')
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed: $LASTEXITCODE" }
-$setup = Join-Path $out 'FloofyWallet-1.0.0-Setup.exe'
+$setup = Join-Path $out 'FloofyWallet-1.0.1-Setup.exe'
 if (!(Test-Path $setup)) { throw 'Installer not found.' }
 @($zip,$setup) | ForEach-Object { '{0}  {1}' -f (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path $_ -Leaf) } | Set-Content -Encoding ascii (Join-Path $out 'SHA256SUMS.txt')
 Write-Host "Installer created: $setup"

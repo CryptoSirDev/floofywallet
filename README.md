@@ -1,10 +1,12 @@
-# FloofyWallet 1.0.0
+# FloofyWallet
 
 ![Floofy mascot](floofywallet/assets/Floofy_Icon.png)
 
 Open-source, non-custodial desktop wallet for FloofyChain (FLOOF), developed by **CryptoSirDev**.
 
-**Experimental public pre-release — not independently audited. Use disposable test wallets and small test amounts only.**
+**Experimental mainnet wallet — not independently audited. Use disposable wallets and small test amounts only.**
+
+The 1.0.1 source update clarifies mainnet terminology; the published downloads below remain v1.0.0 until the new Windows packages are validated and released.
 
 ## Downloads
 

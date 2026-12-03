@@ -163,7 +163,7 @@ class CoreDiagnosticWorker(QObject):
 class WalletWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("FloofyWallet — 1.0.0")
+        self.setWindowTitle("FloofyWallet — 1.0.1")
         self.resize(1190, 760)
         self.setMinimumSize(900, 600)
         self.thread = None
@@ -372,10 +372,13 @@ class WalletWindow(QMainWindow):
         welcome_title.setWordWrap(False)
         welcome_title.setAlignment(Qt.AlignCenter)
         layout.addWidget(welcome_title)
-        layout.addWidget(label("Experimental test wallets only. No real funds.", 14, muted=True))
-        for title, action in (("Create test wallet", self.create_wallet),
-                              ("Import test WIF", self.import_wallet),
-                              ("Unlock encrypted wallet", self.open_wallet)):
+        slogan = label("Your FLOOF, your keys, your future.", 16)
+        slogan.setAlignment(Qt.AlignCenter)
+        layout.addWidget(slogan)
+        layout.addWidget(label("Experimental mainnet release. Not independently audited. Use disposable wallets and small test amounts only.", 14, muted=True))
+        for title, action in (("Create new wallet", self.create_wallet),
+                              ("Import existing wallet (WIF)", self.import_wallet),
+                              ("Unlock wallet", self.open_wallet)):
             button = QPushButton(title)
             button.setObjectName("primary")
             button.clicked.connect(action)
@@ -385,10 +388,10 @@ class WalletWindow(QMainWindow):
 
     def recovery_dialog(self, wif, address):
         dialog = QDialog(self)
-        dialog.setWindowTitle("TEST recovery key — shown once")
+        dialog.setWindowTitle("Recovery key — shown once")
         dialog.resize(660, 300)
         layout = QVBoxLayout(dialog)
-        layout.addWidget(label("Save this test WIF offline. Anyone with it controls the wallet.", 13, True))
+        layout.addWidget(label("Save this WIF offline. Anyone with it controls the wallet.", 13, True))
         field = QLineEdit(wif)
         field.setReadOnly(True)
         field.setEchoMode(QLineEdit.Password)
@@ -400,7 +403,7 @@ class WalletWindow(QMainWindow):
         copy.clicked.connect(lambda: QApplication.clipboard().setText(wif))
         layout.addWidget(copy)
         layout.addWidget(label("Public address: " + address, 12))
-        confirmed = QCheckBox("I have saved my TEST recovery WIF.")
+        confirmed = QCheckBox("I have saved my recovery WIF.")
         layout.addWidget(confirmed)
         proceed = QPushButton("Continue to wallet")
         proceed.setObjectName("primary")
@@ -416,13 +419,13 @@ class WalletWindow(QMainWindow):
         layout.setContentsMargins(36, 30, 36, 30)
         layout.setSpacing(15)
         layout.addWidget(label("Receive FLOOF", 26, True))
-        layout.addWidget(label("Share only this public address to receive test FLOOF. Never share your WIF.", 13, muted=True))
+        layout.addWidget(label("Share only this public address to receive FLOOF. Never share your WIF.", 13, muted=True))
 
         card = panel()
         card.layout().addWidget(label("Your unlocked wallet address", 16, True))
         self.receive_address = QLineEdit()
         self.receive_address.setReadOnly(True)
-        self.receive_address.setPlaceholderText("Unlock a test wallet to see its address")
+        self.receive_address.setPlaceholderText("Unlock a wallet to see its address")
         card.layout().addWidget(self.receive_address)
 
         self.receive_qr = QLabel()
@@ -439,7 +442,7 @@ class WalletWindow(QMainWindow):
         layout.addWidget(card)
         layout.addWidget(label(
             "QR contains the public address only (no WIF). "
-            "Explorer balances may lag behind the blockchain. Test wallets only.",
+            "Explorer balances may lag behind the blockchain. Use small test amounts only.",
             12, muted=True))
         layout.addStretch()
         self.update_receive()
@@ -452,7 +455,7 @@ class WalletWindow(QMainWindow):
         self.receive_feedback.setText("")
         if not address:
             self.receive_qr.clear()
-            self.receive_qr.setText("Unlock a test wallet to display its QR code.")
+            self.receive_qr.setText("Unlock a wallet to display its QR code.")
             return
         # Plain address, rather than an unsupported payment URI scheme.
         qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
@@ -484,7 +487,7 @@ class WalletWindow(QMainWindow):
         layout.setSpacing(15)
         layout.addWidget(label("Send FLOOF", 26, True))
         layout.addWidget(label(
-            "Enter a recipient and amount. A Wallet Gateway connection is required for this test build.", 13, muted=True))
+            "Enter a recipient and amount. A Wallet Gateway connection is required to send FLOOF.", 13, muted=True))
         card = panel()
         card.layout().addWidget(label("Destination address", 15, True))
         self.send_destination = QLineEdit()
@@ -539,7 +542,7 @@ class WalletWindow(QMainWindow):
         layout.addWidget(self.coin_preview)
         self.coin_preview.hide()
         fees = panel()
-        fees.layout().addWidget(label("Transaction Fee — TEST PREVIEW", 16, True))
+        fees.layout().addWidget(label("Transaction Fee — Preview", 16, True))
         fees.layout().addWidget(label(
             "Core 4.0.4 reference rate, not a live network recommendation. "
             "The wallet handles UTXO selection internally.", 12, muted=True))
@@ -968,13 +971,13 @@ class WalletWindow(QMainWindow):
         layout = QVBoxLayout(w)
         layout.setContentsMargins(36, 36, 36, 36)
         layout.setSpacing(14)
-        layout.addWidget(label("Encrypted test wallet", 26, True))
-        layout.addWidget(label("Experimental and unaudited. Use disposable test wallets and small test amounts only.", 13, muted=True))
+        layout.addWidget(label("Encrypted wallet", 26, True))
+        layout.addWidget(label("Experimental mainnet release. Not independently audited. Use disposable wallets and small test amounts only.", 13, muted=True))
         self.wallet_status = label("No wallet opened", 14, True)
         layout.addWidget(self.wallet_status)
         for title, callback in (
-            ("Create another test wallet", self.create_wallet),
-            ("Import another test WIF", self.import_wallet),
+            ("Create another wallet", self.create_wallet),
+            ("Import another wallet (WIF)", self.import_wallet),
             ("Lock wallet", self.lock_wallet),
         ):
             button = QPushButton(title)
@@ -1040,7 +1043,7 @@ class WalletWindow(QMainWindow):
         suggested = ""
         while True:
             filename, _ = QFileDialog.getSaveFileName(
-                self, "Save encrypted test wallet", suggested, "Floofy vault (*.floofvault)")
+                self, "Save encrypted wallet", suggested, "Floofy vault (*.floofvault)")
             if not filename:
                 return False
             path = Path(filename)
@@ -1077,17 +1080,17 @@ class WalletWindow(QMainWindow):
         self.switch_history_mode("wallet")
         self.clear_history()
         self.history_note.setText("Loading confirmed transactions…")
-        self.wallet_status.setText("Unlocked test wallet: " + address)
+        self.wallet_status.setText("Unlocked wallet: " + address)
         self.update_receive()
         self.show_page("Dashboard")
 
     def create_wallet(self):
-        if QMessageBox.warning(self, "Test wallets only",
-                "Create a disposable test wallet? Do not deposit real funds. "
+        if QMessageBox.warning(self, "Experimental mainnet wallet",
+                "Create a new wallet on FloofyChain mainnet? Use a disposable wallet and small test amounts only. "
                 "You must record the recovery WIF offline.",
                 QMessageBox.Ok | QMessageBox.Cancel) != QMessageBox.Ok:
             return
-        password = self.password_dialog("Create test wallet", confirm=True)
+        password = self.password_dialog("Create new wallet", confirm=True)
         if password is None:
             return
         try:
@@ -1103,11 +1106,11 @@ class WalletWindow(QMainWindow):
 
     def import_wallet(self):
         dialog = QDialog(self)
-        dialog.setWindowTitle("Import disposable TEST WIF")
+        dialog.setWindowTitle("Import existing wallet (WIF)")
         form = QFormLayout(dialog)
         field = QLineEdit()
         field.setEchoMode(QLineEdit.Password)
-        form.addRow("Test WIF:", field)
+        form.addRow("WIF private key:", field)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         form.addRow(buttons)
         buttons.accepted.connect(dialog.accept)
@@ -1120,7 +1123,7 @@ class WalletWindow(QMainWindow):
         except ValueError:
             QMessageBox.warning(self, "Invalid WIF", "Invalid FloofyChain mainnet WIF.")
             return
-        password = self.password_dialog("Encrypt imported test WIF", confirm=True)
+        password = self.password_dialog("Encrypt imported WIF", confirm=True)
         if password is None:
             return
         try:
@@ -1131,10 +1134,10 @@ class WalletWindow(QMainWindow):
             QMessageBox.warning(self, "Wallet error", str(exc))
 
     def open_wallet(self):
-        filename, _ = QFileDialog.getOpenFileName(self, "Open encrypted test wallet", "", "Floofy vault (*.floofvault)")
+        filename, _ = QFileDialog.getOpenFileName(self, "Open encrypted wallet", "", "Floofy vault (*.floofvault)")
         if not filename:
             return
-        password = self.password_dialog("Unlock test wallet")
+        password = self.password_dialog("Unlock wallet")
         if password is None:
             return
         try:

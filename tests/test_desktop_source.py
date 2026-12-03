@@ -9,6 +9,15 @@ class DesktopSourceTests(unittest.TestCase):
         source = (Path(__file__).resolve().parents[1] / "floofywallet" / "desktop.py").read_text(encoding="utf-8")
         ast.parse(source, filename="desktop.py")
 
+    def test_mainnet_welcome_copy(self):
+        source = (Path(__file__).resolve().parents[1] / "floofywallet" / "desktop.py").read_text(encoding="utf-8")
+        for text in ("Create new wallet", "Import existing wallet (WIF)", "Unlock wallet",
+                     "Experimental mainnet release. Not independently audited.",
+                     "Your FLOOF, your keys, your future."):
+            self.assertIn(text, source)
+        for text in ("Create test wallet", "Import test WIF", "No real funds.", "TEST PREVIEW"):
+            self.assertNotIn(text, source)
+
 
 if __name__ == "__main__":
     unittest.main()

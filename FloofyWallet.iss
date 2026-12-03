@@ -1,7 +1,7 @@
 [Setup]
 AppId=CryptoSirDev.FloofyWallet
 AppName=FloofyWallet
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=CryptoSirDev
 AppPublisherURL=https://github.com/CryptoSirDev/floofywallet
 DefaultDirName={localappdata}\Programs\FloofyWallet
@@ -11,7 +11,7 @@ PrivilegesRequired=lowest
 DisableProgramGroupPage=yes
 DefaultGroupName=FloofyWallet
 OutputDir=release
-OutputBaseFilename=FloofyWallet-1.0.0-Setup
+OutputBaseFilename=FloofyWallet-1.0.1-Setup
 SetupIconFile=floofywallet\assets\Floofy_Icon.ico
 UninstallDisplayIcon={app}\FloofyWallet.exe
 Compression=lzma2
