@@ -1,4 +1,4 @@
-# FloofyWallet
+# FloofyWallet v1.0.1
 
 ![Floofy mascot](floofywallet/assets/Floofy_Icon.png)
 
@@ -6,17 +6,21 @@ Open-source, non-custodial desktop wallet for FloofyChain (FLOOF), developed by 
 
 **Experimental mainnet wallet — not independently audited. Use disposable wallets and small test amounts only.**
 
-The 1.0.1 source update clarifies mainnet terminology; the published downloads below remain v1.0.0 until the new Windows packages are validated and released.
+**Your FLOOF, your keys, your future.**
+
+Version 1.0.1 is now available. This update clarifies mainnet terminology across the interface and adds the slogan to the welcome screen without changing transaction signing, encryption, RBF, Gateway communication or UTXO management.
 
 ## Downloads
 
-**[View the v1.0.0 release](https://github.com/CryptoSirDev/floofywallet/releases/tag/v1.0.0)**
+**[View the v1.0.1 release](https://github.com/CryptoSirDev/floofywallet/releases/tag/v1.0.1)**
 
 | File | Description |
 | --- | --- |
-| [FloofyWallet-1.0.0-Setup.exe](https://github.com/CryptoSirDev/floofywallet/releases/download/v1.0.0/FloofyWallet-1.0.0-Setup.exe) | Windows installer |
-| [FloofyWallet-1.0.0-Windows.zip](https://github.com/CryptoSirDev/floofywallet/releases/download/v1.0.0/FloofyWallet-1.0.0-Windows.zip) | Portable Windows application |
-| [SHA256SUMS.txt](https://github.com/CryptoSirDev/floofywallet/releases/download/v1.0.0/SHA256SUMS.txt) | SHA-256 integrity checksums |
+| [FloofyWallet-1.0.1-Setup.exe](https://github.com/CryptoSirDev/floofywallet/releases/download/v1.0.1/FloofyWallet-1.0.1-Setup.exe) | Windows installer |
+| [FloofyWallet-1.0.1-Windows.zip](https://github.com/CryptoSirDev/floofywallet/releases/download/v1.0.1/FloofyWallet-1.0.1-Windows.zip) | Portable Windows application |
+| [SHA256SUMS.txt](https://github.com/CryptoSirDev/floofywallet/releases/download/v1.0.1/SHA256SUMS.txt) | SHA-256 integrity checksums |
+
+[Previous releases](https://github.com/CryptoSirDev/floofywallet/releases)
 
 ### Installation
 
@@ -29,8 +33,8 @@ The Windows binaries are unsigned; Windows may display a publisher or SmartScree
 To verify a download in PowerShell, run the appropriate command and compare the hash with the corresponding entry in `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\FloofyWallet-1.0.0-Setup.exe -Algorithm SHA256
-Get-FileHash .\FloofyWallet-1.0.0-Windows.zip -Algorithm SHA256
+Get-FileHash .\FloofyWallet-1.0.1-Setup.exe -Algorithm SHA256
+Get-FileHash .\FloofyWallet-1.0.1-Windows.zip -Algorithm SHA256
 ```
 
 ## Features
